@@ -24,7 +24,7 @@ if (mode === 'test') {
   run(['-m', 'alembic', '-c', 'backend/alembic.ini', 'upgrade', 'head']);
   if (mode !== 'migrate') {
     const child = spawn(python, [
-      '-m', 'uvicorn', 'backend.app.main:app', '--host', '127.0.0.1', '--port', '8000',
+      '-m', 'uvicorn', 'backend.app.main:app', '--host', '127.0.0.1', '--port', '8011',
       ...(mode === 'dev' ? ['--reload', '--reload-dir', 'backend/app'] : []),
     ], { cwd: root, stdio: 'inherit' });
     child.on('error', (error) => { console.error(error); process.exit(1); });

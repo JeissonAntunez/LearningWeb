@@ -13,7 +13,7 @@ npm.cmd run dev
 ```
 
 - Portal: http://127.0.0.1:5173/
-- Documentación API: http://127.0.0.1:8000/docs
+- Documentación API: http://127.0.0.1:8011/docs
 - **Ctrl+C** detiene ambos servicios. Vite reemplaza Live Server.
 
 La primera visita muestra **Configura tu espacio**. Crea tu propia cuenta
@@ -173,7 +173,7 @@ npm.cmd run build
 npm.cmd start
 ```
 
-Abre http://127.0.0.1:8000/. FastAPI sirve la interfaz y la API desde el mismo origen.
+Abre http://127.0.0.1:8011/. FastAPI sirve la interfaz y la API desde el mismo origen.
 Reinicia el servidor después de volver a compilar.
 
 Referencias: [FastAPI](https://fastapi.tiangolo.com/), [React](https://react.dev/),
