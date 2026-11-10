@@ -3,10 +3,10 @@ import type { FormEvent } from "react";
 import {
   ArrowRight,
   CalendarDays,
-  Check,
+  KeyRound,
   Eye,
   EyeOff,
-  Fingerprint,
+  UserRound,
   LoaderCircle,
   ShieldCheck,
 } from "lucide-react";
@@ -74,73 +74,26 @@ export function AuthScreen({
   }
 
   return (
-    <div className="grid min-h-screen lg:grid-cols-[1.05fr_1fr]">
-      <section className="relative hidden overflow-hidden bg-[#59007c] p-12 text-white lg:flex lg:flex-col xl:p-16">
-        <div className="absolute -right-40 top-20 size-[550px] rounded-full border border-white/10" />
-        <div className="absolute -right-20 top-40 size-[390px] rounded-full border border-white/10" />
-        <div className="relative flex items-center gap-3 text-2xl font-bold tracking-tight">
-          <span className="flex size-10 items-center justify-center rounded-xl bg-white/15">
-            <CalendarDays size={24} />
-          </span>
-          nexo<span className="-ml-2 text-fuchsia-300">.</span>
-          <span className="ml-2 border-l border-white/25 pl-4 text-[10px] font-medium uppercase tracking-[0.25em] text-purple-200">
-            Personas
-          </span>
+    <div className="access-layout">
+      <main className="access-card">
+        <div className="access-brand" aria-label="Nexo">
+          nexo<span>.</span>
         </div>
-        <div className="relative my-auto max-w-lg py-16">
-          <p className="mb-5 text-xs font-semibold tracking-[0.2em] text-fuchsia-200">
-            TU TIEMPO, EN BUENAS MANOS
-          </p>
-          <h1 className="text-5xl font-semibold leading-[1.15] tracking-tight xl:text-6xl">
-            Más claridad.
-            <br />
-            Mejor equilibrio.
-          </h1>
-          <p className="mt-6 max-w-sm text-base leading-7 text-purple-100/75">
-            Un solo lugar para tus vacaciones, permisos y descansos. Tú haces la
-            solicitud; tu equipo se mantiene al día.
-          </p>
-          <div className="mt-10 space-y-4 text-sm text-purple-100">
-            {[
-              "Solicitudes con seguimiento en cada paso",
-              "Acceso personal y verificación de usuarios",
-              "Tu historial, siempre disponible",
-            ].map((text) => (
-              <p key={text} className="flex items-center gap-3">
-                <span className="rounded-full bg-white/10 p-1">
-                  <Check size={12} />
-                </span>
-                {text}
-              </p>
-            ))}
-          </div>
-        </div>
-        <p className="relative text-xs text-purple-200/60">
-          Conectamos personas. Simplificamos procesos.
-        </p>
-      </section>
-      <main className="flex items-center justify-center bg-[#faf9fc] px-6 py-10 sm:px-12">
-        <div className="w-full max-w-md">
-          <p className="mb-10 text-2xl font-bold tracking-tight text-purple-900 lg:hidden">
-            nexo.
-          </p>
-          <span className="mb-5 inline-flex rounded-2xl border border-purple-100 bg-white p-3 text-[#7c079f]">
-            <Fingerprint size={28} strokeWidth={1.5} />
-          </span>
-          <h2 className="text-3xl font-semibold tracking-tight text-slate-900">
+        <div>
+          <h1>
             {setupRequired
               ? "Configura tu espacio"
               : register
-                ? "Únete a tu equipo"
-                : "Te damos la bienvenida"}
-          </h2>
-          <p className="mb-7 mt-3 text-sm leading-6 text-slate-500">
-            {setupRequired
-              ? "Crea la primera cuenta administradora. Podrás verificar colaboradores y gestionar sus solicitudes."
-              : register
-                ? "Crea tu cuenta. Un administrador verificará tu acceso antes de que puedas ingresar."
-                : "Ingresa a tu portal de permisos y vacaciones."}
-          </p>
+                ? "Solicita tu acceso"
+                : "Inicia sesión"}
+          </h1>
+          {extended && (
+            <p className="access-intro">
+              {setupRequired
+                ? "Crea la primera cuenta administradora."
+                : "Tu administrador revisará la solicitud."}
+            </p>
+          )}
           <form onSubmit={submit}>
             <fieldset disabled={busy} className="space-y-4">
               {extended && (
@@ -180,22 +133,26 @@ export function AuthScreen({
                 <label htmlFor="auth-email" className="field-label">
                   Correo electrónico
                 </label>
-                <input
-                  id="auth-email"
-                  type="email"
-                  name="email"
-                  autoComplete="username"
-                  required
-                  maxLength={254}
-                  className="field"
-                  placeholder="nombre@empresa.com"
-                />
+                <div className="access-input">
+                  <UserRound size={18} />
+                  <input
+                    id="auth-email"
+                    type="email"
+                    name="email"
+                    autoComplete="username"
+                    required
+                    maxLength={254}
+                    className="field"
+                    placeholder="nombre@empresa.com"
+                  />
+                </div>
               </div>
               <div>
                 <label htmlFor="auth-password" className="field-label">
                   Contraseña
                 </label>
-                <div className="relative">
+                <div className="access-input relative">
+                  <KeyRound size={18} />
                   <input
                     id="auth-password"
                     type={showPassword ? "text" : "password"}
@@ -310,12 +267,43 @@ export function AuthScreen({
               </button>
             </p>
           )}
+          {!extended && (
+            <details className="access-help">
+              <summary>Olvidé mi contraseña</summary>
+              <p>
+                Solicita el restablecimiento al administrador de tu portal.
+                Verificará tu identidad antes de recuperar el acceso.
+              </p>
+            </details>
+          )}
           <p className="mt-8 flex items-center justify-center gap-2 text-xs text-slate-400">
             <ShieldCheck size={14} />
             Acceso protegido · Sesión personal
           </p>
         </div>
       </main>
+      <aside className="access-banner" aria-label="Portal de personas">
+        <div className="access-country">
+          <span aria-hidden="true">🇵🇪</span> Perú
+        </div>
+        <h2>
+          Tu tiempo,
+          <br />
+          <em>en tus manos.</em>
+        </h2>
+        <div className="access-art" aria-hidden="true">
+          <div className="calendar-face">
+            <CalendarDays size={78} strokeWidth={1.2} />
+          </div>
+          <div className="verified-mark">
+            <ShieldCheck size={34} />
+          </div>
+        </div>
+        <div className="banner-footer">
+          <strong>Permisos y vacaciones</strong>
+          <p>Solicita días libres y consulta el estado de tus solicitudes.</p>
+        </div>
+      </aside>
     </div>
   );
 }
