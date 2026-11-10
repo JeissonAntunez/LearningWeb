@@ -280,55 +280,181 @@ aside {
   background: #80009b;
   color: white;
 }
-@media (max-width: 850px) {
+.menu-movil {
+  display: none;
+}
+.portal main,
+header > div,
+.modal,
+.listado article > * {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.modal {
+  max-height: 90dvh;
+  overflow-y: auto;
+}
+.modal textarea {
+  resize: vertical;
+}
+@media (max-width: 1100px) {
   .portal {
-    grid-template-columns: 190px minmax(0, 1fr);
-    gap: 8px;
+    grid-template-columns: 208px minmax(0, 1fr);
+    column-gap: 10px;
   }
   header nav {
     gap: 2px;
   }
-  header nav span {
-    font-size: 10px;
+  header nav button {
+    min-width: 44px;
+    min-height: 44px;
+    align-content: center;
+  }
+  header nav button span {
+    display: none;
   }
   .atajos button {
     min-width: 0;
   }
 }
-@media (max-width: 640px) {
+@media (max-width: 760px) {
   .portal,
   .portal.compacto {
     display: flex;
     flex-direction: column;
-    padding: 6px;
-    gap: 7px;
+    min-height: 100dvh;
+    padding: 8px;
+    gap: 8px;
   }
-  .marca {
+  .marca,
+  .portal aside .plegar {
     display: none;
   }
   header {
     flex-wrap: wrap;
-    padding: 10px;
+    padding: 12px 14px;
+    gap: 6px;
   }
   header nav {
-    width: 100%;
-    justify-content: space-between;
+    margin-left: auto;
   }
   aside {
-    border-radius: 9px;
+    padding: 0 12px;
+    border-radius: 12px;
   }
-  .perfil,
-  .atajos {
+  .menu-movil {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    width: 100%;
+    font-weight: 600;
+  }
+  .menu-movil svg:last-child {
+    margin-left: auto;
+  }
+  .menu-abierto .menu-movil svg:last-child {
+    transform: rotate(180deg);
+  }
+  aside:not(.menu-abierto) > :not(.menu-movil) {
     display: none;
   }
-  .contenido {
-    padding: 14px 8px;
+  .menu-abierto {
+    padding-bottom: 12px;
+  }
+  .fila,
+  .sub,
+  .atajos button,
+  .acciones button,
+  .modal button {
+    min-height: 44px;
+  }
+  .buscar input,
+  .modal input,
+  .modal select,
+  .modal textarea {
+    font-size: 16px;
+    min-height: 44px;
+    min-width: 0;
   }
   .portal main {
     flex: 1;
   }
+  .portal h1 {
+    margin: 6px 6px 10px;
+    font-size: 21px;
+  }
+  .portal section {
+    border-radius: 12px;
+  }
+  .acciones {
+    justify-content: space-between;
+    padding: 6px 12px;
+  }
+  .acciones button:last-child {
+    color: var(--purple);
+    font-weight: 600;
+  }
+  .contenido {
+    padding: 14px 12px;
+  }
+  .tabs {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  }
   .tabs button {
-    padding: 10px;
+    min-height: 48px;
+    padding: 7px;
     font-size: 14px;
+  }
+  .vacio {
+    padding: 24px 8px;
+    gap: 10px;
+  }
+  .vacio svg {
+    width: min(62vw, 235px);
+  }
+  .listado article {
+    display: grid;
+    gap: 6px;
+  }
+  .modal {
+    width: min(100%, 420px);
+    padding: 20px;
+  }
+}
+@media (max-width: 480px) {
+  header nav {
+    width: 100%;
+    justify-content: space-between;
+    border-top: 1px solid #edf0f5;
+    padding-top: 4px;
+  }
+  header nav button {
+    font-size: 11px;
+    min-width: 0;
+    padding: 2px;
+  }
+  header nav button span {
+    display: flex;
+  }
+  header nav button:first-child span {
+    font-size: 0;
+  }
+  header nav button:first-child span::before {
+    content: "Perfil";
+    font-size: 11px;
+  }
+  header nav button:first-child span svg {
+    display: none;
+  }
+  .portal dialog {
+    place-items: end center;
+    padding: 0;
+  }
+  .modal {
+    width: 100%;
+    border-radius: 18px 18px 0 0;
+    padding-bottom: max(20px, env(safe-area-inset-bottom));
   }
 }

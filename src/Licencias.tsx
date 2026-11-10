@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { FormEvent } from "react";
 import {
+  Menu,
   House,
   FileText,
   DoorOpen,
@@ -62,6 +63,7 @@ function Vacio({ texto }: { texto: string }) {
 
 export default function Licencias() {
   const [compacto, compactar] = useState(false);
+  const [menuMovil, abrirMenuMovil] = useState(false);
   const [grupo, abrirGrupo] = useState(false);
   const [buscar, filtrar] = useState("");
   const [vista, ir] = useState("Licencias");
@@ -121,7 +123,12 @@ export default function Licencias() {
             const Icon = icon as typeof House;
             const texto = String(label);
             return (
-              <button key={texto} onClick={() => mostrar(texto)}>
+              <button
+                title={texto}
+                aria-label={texto}
+                key={texto}
+                onClick={() => mostrar(texto)}
+              >
                 <Icon size={22} />
                 <span>
                   {texto}
@@ -132,7 +139,16 @@ export default function Licencias() {
           })}
         </nav>
       </header>
-      <aside>
+      <aside className={menuMovil ? "menu-abierto" : ""}>
+        <button
+          className="menu-movil"
+          aria-expanded={menuMovil}
+          onClick={() => abrirMenuMovil(!menuMovil)}
+        >
+          <Menu size={20} />
+          Menú
+          <ChevronDown size={16} />
+        </button>
         <button
           className="plegar"
           aria-label={compacto ? "Expandir menú" : "Contraer menú"}
@@ -140,7 +156,7 @@ export default function Licencias() {
         >
           {compacto ? <ChevronsRight /> : <ChevronsLeft />}
         </button>
-        {!compacto && (
+        {(!compacto || menuMovil) && (
           <>
             <div className="perfil">
               <span className="monograma">P</span>
