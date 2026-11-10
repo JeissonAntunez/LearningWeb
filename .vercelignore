@@ -1,0 +1,16 @@
+.git
+.venv
+.logs
+.vscode
+.pytest_cache
+.ruff_cache
+**/__pycache__
+*.tsbuildinfo
+node_modules
+dist
+legacy
+backend/data
+backend/tests
+.env
+.env.*
+!.env.example

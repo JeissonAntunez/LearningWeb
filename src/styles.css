@@ -1,0 +1,102 @@
+@import "tailwindcss" source(".");
+
+@theme {
+  --font-sans: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+@layer base {
+  body {
+    @apply m-0 min-w-[320px] bg-[#f7f6fa] text-slate-800 antialiased;
+  }
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+  button {
+    @apply cursor-pointer transition-colors;
+  }
+  button:disabled {
+    @apply cursor-not-allowed opacity-45;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-3 outline-purple-700;
+  }
+  ::selection {
+    @apply bg-purple-100 text-purple-950;
+  }
+}
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-[#7c079f] px-4 py-2.5 text-sm font-medium text-white shadow-sm shadow-purple-200/70 hover:bg-[#650082] disabled:shadow-none;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium text-slate-600 hover:bg-slate-50;
+  }
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-red-200 bg-red-50 px-4 py-2.5 text-sm font-medium text-red-700 hover:bg-red-100;
+  }
+  .icon-button {
+    @apply rounded-lg p-2 text-slate-400 hover:bg-purple-50 hover:text-purple-800;
+  }
+  .field-label {
+    @apply mb-2 block text-xs font-medium text-slate-600;
+  }
+  .field {
+    @apply block w-full min-w-0 rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-700 outline-none placeholder:text-slate-400 focus:border-purple-500 focus:ring-3 focus:ring-purple-500/10;
+  }
+  .panel {
+    @apply overflow-hidden rounded-xl border border-slate-200/70 bg-white shadow-sm shadow-slate-100/40;
+  }
+  .panel-heading {
+    @apply flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 px-5 py-5;
+  }
+  .data-table {
+    @apply w-full border-collapse text-left text-xs;
+  }
+  .data-table thead {
+    @apply bg-[#fbf9fd];
+  }
+  .data-table th {
+    @apply whitespace-nowrap border-b border-purple-100/60 px-5 py-3.5 text-[10px] font-semibold tracking-wide text-purple-900/70;
+  }
+  .data-table td {
+    @apply whitespace-nowrap border-b border-slate-100 px-5 py-5 text-slate-500;
+  }
+  .data-table tbody tr:last-child td {
+    @apply border-b-0;
+  }
+  .data-table tbody tr:hover {
+    @apply bg-purple-50/30;
+  }
+  .status-badge {
+    @apply inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-1 text-[10px] font-medium;
+  }
+  .status-pending {
+    @apply border-amber-200/70 bg-amber-50 text-amber-700;
+  }
+  .status-approved {
+    @apply border-emerald-200/70 bg-emerald-50 text-emerald-700;
+  }
+  .status-rejected {
+    @apply border-red-200/70 bg-red-50 text-red-700;
+  }
+  .status-cancelled {
+    @apply border-slate-200 bg-slate-50 text-slate-500;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .portal-modal[open] {
+    animation: appear 160ms ease-out;
+  }
+  @keyframes appear {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
