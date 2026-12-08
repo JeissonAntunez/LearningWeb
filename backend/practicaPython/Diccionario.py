@@ -1,4 +1,5 @@
 from collections import Counter
+from collections import defaultdict
 
 
 persona = {
@@ -12,11 +13,11 @@ print(persona["nombre"])  # Acceder al valor de la clave "nombre"
 
 for clave, valor in persona.items():
     print(f"{clave}: {valor}")  # Imprimir cada clave y su valor
-    
-    
+
+
 persona["profesion"] = "Ingeniero"  # Agregar una nueva clave-valor
-    
-    
+
+
 print(persona)  # Imprimir el diccionario actualizado
 
 
@@ -34,7 +35,8 @@ print(persona)  # Imprimir el diccionario actualizado
 print("''''''''''''")  # Imprimir el diccionario después de eliminar la última clave-valor
 print(persona)
 persona["apellido"] = "Pérez"  # Agregar una nueva clave-valor
-print(persona.get("apellido"))  # Obtener el valor de la clave "apellido" sin generar error si no existe
+# Obtener el valor de la clave "apellido" sin generar error si no existe
+print(persona.get("apellido"))
 
 
 precios = {
@@ -46,9 +48,10 @@ precios = {
 
 
 for producto, precio in precios.items():
-    print(f"{producto} cuesta S/ {precio}")  # Imprimir cada producto y su precio
-    
-    
+    # Imprimir cada producto y su precio
+    print(f"{producto} cuesta S/ {precio}")
+
+
 frase = "el gato y el perro y el loro"
 palabras = frase.split()
 conteo = {}
@@ -57,15 +60,16 @@ for palabra in palabras:
         conteo[palabra] += 1
     else:
         conteo[palabra] = 1
-        
-        
+
+
 print(conteo)  # Imprimir el diccionario con el conteo de palabras
 
 print("''''''''''''")  # Imprimir el diccionario después de eliminar la última clave-valor
 
 letras = "abracadabra"
 conteo_letras = Counter(letras)
-conteo_frase = Counter(palabras)  # Convertir el objeto Counter a un diccionario
+# Convertir el objeto Counter a un diccionario
+conteo_frase = Counter(palabras)
 
 print(conteo_letras)  # Imprimir el conteo de letras usando Counter
 
@@ -74,20 +78,23 @@ print(conteo_frase)  # Imprimir el conteo de palabras en la frase
 paraInvertir = {"a": 1, "b": 2}
 
 
-invertir = {valor: clave for clave, valor in paraInvertir.items()}  # Invertir las claves y valores del diccionario
+# Invertir las claves y valores del diccionario
+invertir = {valor: clave for clave, valor in paraInvertir.items()}
 print(invertir)  # Imprimir el diccionario invertido}
 
 
-nuevoDicProductos ={}
+nuevoDicProductos = {}
 
 for producto, precio in precios.items():
     if precio > 3.0:
-        nuevoDicProductos[producto] = precio  # Agregar productos con precio mayor a 3.0 al nuevo diccionario
-        
+        # Agregar productos con precio mayor a 3.0 al nuevo diccionario
+        nuevoDicProductos[producto] = precio
+
 print("''''''''''''")  # Imprimir el diccionario después de eliminar la última clave-valor
 print("''''''''''''")  # Imprimir el diccionario después de eliminar la última clave-valor
-        
-print(nuevoDicProductos)  # Imprimir el nuevo diccionario con productos filtrados
+
+# Imprimir el nuevo diccionario con productos filtrados
+print(nuevoDicProductos)
 
 productos = [
     {"nombre": "Laptop", "categoria": "tecnologia", "precio": 2500},
@@ -96,10 +103,67 @@ productos = [
     {"nombre": "Zapatillas", "categoria": "ropa", "precio": 150},
 ]
 
+agrupados = {}
 
-print(productos[0])  # Imprimir la lista de productos
+# for producto in productos:
+#     cat = producto["categoria"]
+
+#     if cat not in agrupados:      # ¿ya existe esa categoría?
+#         agrupados[cat] = []       # si no, creo su lista vacía
+
+#     agrupados[cat].append(producto)  # agrego el producto a su lista
 
 
-print("''''''''''''")  # Imprimir el diccionario después de eliminar la última clave-valor
-agruparProductos = {productos[i]}  # Crear un diccionario con los nombres y precios de los productos
-print(agruparProductos)  # Imprimir el diccionario con productos agrupados por nombre
+agrupados = {}
+for p in productos:
+    agrupados.setdefault(p["categoria"], []).append(p)
+
+
+print(agrupados)
+
+print("-------------------------")
+
+print("-------------------------")
+print("-------------------------")
+clientes = [
+    {"cliente": "Ana", "total": 120},
+    {"cliente": "Luis", "total": 150},
+    {"cliente": "Ana", "total": 200}
+]
+
+datoClientes = {}
+
+
+totales_clientes = sum(
+    (Counter({c["cliente"]: c["total"]}) for c in clientes), Counter())
+print(totales_clientes)
+
+masGasto = max(totales_clientes, key=totales_clientes.get)
+print(f"El cliente que más gastó es: {masGasto} con un total de {totales_clientes[masGasto]}")
+
+
+# Resultado: Counter({'Ana': 320, 'Luis': 150})
+
+
+# for c in clientes:
+#     nombre = c["cliente"]
+#     cantidad = c["total"]
+#     datoClientes[nombre] = datoClientes.setdefault(nombre, 0) + cantidad
+
+print(datoClientes)
+# Resultado: {'Ana': 320, 'Luis': 150}
+
+print("-------------------------")
+
+alumnos = {
+    "Luis": {"notas": [14, 16, 18], "curso": "Python"},
+    "Rosa": {"notas": [10, 12, 11], "curso": "Java"},
+}
+
+
+for alumno, info in alumnos.items():
+    promedio = sum(info["notas"]) / len(info["notas"])
+    print(f"{alumno} tiene un promedio de {promedio} en el curso de {info['curso']}")
+    
+    
+
