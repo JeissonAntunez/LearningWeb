@@ -1,7 +1,8 @@
 
-from typing import Any
+from typing import Any, Annotated
 from datetime import datetime
 from pydantic import BaseModel, PositiveInt
+
 
 
 def get_full_name(firts_name, last_name):
@@ -157,3 +158,12 @@ user = User(**external_data)
 print(user.id)
 # > 123
 print(user.model_dump())
+
+
+print("_______________________________________")
+print(" Type Hints whith Metadata Annotations ")
+print("_______________________________________")
+
+
+def say_hello(name: Annotated[str, "this is just metadata"]) -> str:
+    return f"Hello {name}"
